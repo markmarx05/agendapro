@@ -35,7 +35,10 @@ export function CategoryChart({ data }: { data: ReportsData }) {
                 fontSize: 12,
               }}
               labelStyle={{ color: "var(--foreground)" }}
-              formatter={(value: number) => [`${value} evento${value === 1 ? "" : "s"}`, ""]}
+              formatter={(value) => {
+                const count = typeof value === "number" ? value : Number(value);
+                return [`${count} evento${count === 1 ? "" : "s"}`, ""];
+              }}
             />
             <Bar dataKey="count" radius={[6, 6, 0, 0]}>
               {data.byCategory.map((c) => (
