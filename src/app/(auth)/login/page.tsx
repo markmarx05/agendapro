@@ -44,10 +44,13 @@ export default function LoginPage() {
         .maybeSingle();
 
       if (!existing) {
+        const now = new Date().toISOString();
         const { error: profileError } = await supabase.from("User").insert({
           id: user.id,
           name: (user.user_metadata?.name as string | undefined) ?? user.email!.split("@")[0],
           email: user.email!,
+          createdAt: now,
+          updatedAt: now,
         });
         // Não bloqueia o login por isso — só avisa no console para debug.
         if (profileError) console.error("Erro ao criar perfil:", profileError.message);

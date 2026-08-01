@@ -39,9 +39,10 @@ export default function CadastroPage() {
 
     if (data.session && data.user) {
       // Confirmação de e-mail desligada no projeto: já está logado, cria o perfil agora.
+      const now = new Date().toISOString();
       const { error: profileError } = await supabase
         .from("User")
-        .insert({ id: data.user.id, name, email });
+        .insert({ id: data.user.id, name, email, createdAt: now, updatedAt: now });
 
       if (profileError) {
         setError(

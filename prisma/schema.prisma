@@ -22,7 +22,10 @@ model User {
   events     Event[]
   tasks      Task[]
   createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+  // @default(now()) garante um valor no banco mesmo quando o insert não passa pelo Prisma
+  // (ex.: cadastro/login, que gravam direto via cliente Supabase). @updatedAt continua
+  // atualizando o valor automaticamente quando a gravação É feita pelo Prisma Client.
+  updatedAt  DateTime   @default(now()) @updatedAt
 }
 
 model Category {
